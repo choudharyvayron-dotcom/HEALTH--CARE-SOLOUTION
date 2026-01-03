@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Required</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Payment Required</h1>
+    <p>₹10 Health Query Fee</p>
+</header>
+
+<section style="text-align:center;">
+
+    <h2>Pay ₹10 to Continue</h2>
+
+    <p>
+        To avoid spam and maintain service quality, a small fee of
+        <strong>₹10</strong> is required before submitting your health question.
+    </p>
+
+    <!-- QR PAYMENT -->
+    <div style="margin:35px 0;">
+        <h3>Option 1: Scan & Pay via UPI</h3>
+
+        <!-- Replace with your own QR image -->
+        <img src="html code\WhatsApp Image 2026-01-03 at 2.27.01 PM.jpeg" alt="UPI QR Code"
+             style="width:240px;border-radius:18px;
+             box-shadow:0 12px 30px rgba(0,0,0,0.15);">
+
+        <p style="margin-top:12px;font-weight:600;">
+            UPI ID: 9352247210@ybl
+        </p>
+    </div>
+<!-- 
+    TRANSACTION ID
+    <div style="max-width:420px;margin:40px auto;text-align:left;">
+        <h3>Option 2: Enter Transaction ID</h3>
+
+        <label>UPI Transaction ID</label>
+        <input type="text" id="txn"
+               placeholder="Enter transaction/reference ID">
+
+        <label style="display:flex;align-items:center;gap:10px;">
+            <input type="checkbox" id="confirm">
+            I confirm that I have paid ₹10 successfully
+        </label>
+
+        <button style="margin-top:25px;width:100%;"
+                onclick="verifyPayment()">
+            Proceed to Ask Question
+        </button>
+    </div> -->
+
+    <p style="font-size:0.9rem;color:#6b7280;margin-top:15px;">
+        Note: This fee is for consultation assistance only.
+        No medical diagnosis is guaranteed.
+    </p>
+
+</section>
+
+<footer>
+    <p>Secure UPI Payment • No Card Details Stored</p>
+</footer>
+
+<script>
+function verifyPayment() {
+    const txn = document.getElementById("txn").value.trim();
+    const confirm = document.getElementById("confirm").checked;
+
+    if (txn === "") {
+        alert("Please enter your UPI Transaction ID.");
+        return;
+    }
+
+    if (!confirm) {
+        alert("Please confirm that payment is completed.");
+        return;
+    }
+
+    // Demo verification (backend can be added later)
+    window.location.href = "ask-question.html";
+}
+</script>
+
+</body>
+</html>
